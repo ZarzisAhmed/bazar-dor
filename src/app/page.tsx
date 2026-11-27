@@ -1,4 +1,5 @@
 import Banner from "@/components/Banner";
+import IncreasedPriceCard from "@/components/cards/IncreasedPriceCard";
 import SmallProductCard from "@/components/cards/SmallProductCard";
 import { Suspense } from "react";
 
@@ -28,10 +29,20 @@ async function Products() {
   return <SmallProductCard products={products} />;
 }
 
+async function IncreasedPriceProducts() {
+  const products = await productsPromise();
+
+  return <IncreasedPriceCard products={products} />;
+}
+
 export default function Home() {
   return (
     <div className="bg-green-50 mt-7">
       <Banner />
+
+      <Suspense fallback={<p>Loading...</p>}>
+        <IncreasedPriceProducts />
+      </Suspense>
 
       <Suspense fallback={<p>Loading...</p>}>
         <Products />

@@ -38,12 +38,12 @@ const SmallProductCard = ({ products }: ISmallProductCard) => {
                 <div className="bg-green-50 py-2 px-3 rounded-2xl">
                   {p.change.dir === "up" ? (
                     <div className="text-green-600 flex text-sm items-center">
-                      <GoTriangleUp /> {p.change.pct.toLocaleString("bn-BD")} %
+                      <GoTriangleDown /> {p.change.pct.toLocaleString("bn-BD")}{" "}
+                      %
                     </div>
                   ) : (
                     <div className="text-red-600 flex text-sm items-center">
-                      <GoTriangleDown /> {p.change.pct.toLocaleString("bn-BD")}{" "}
-                      %
+                      <GoTriangleUp /> {p.change.pct.toLocaleString("bn-BD")} %
                     </div>
                   )}
                 </div>
